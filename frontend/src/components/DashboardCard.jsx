@@ -1,17 +1,15 @@
 function DashboardCard({ icon, title, number }) {
   return (
-    <div className="dashboard-card">
-
-      <div className="card-icon">
+    <article className="dashboard-card">
+      <span className="card-icon" aria-hidden="true">
         {icon}
-      </div>
+      </span>
 
       <div>
         <p>{title}</p>
         <h2>{number}</h2>
       </div>
-
-    </div>
+    </article>
   );
 }
 

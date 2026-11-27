@@ -5,48 +5,46 @@ function LoginForm({ onLogin, error, onBack }) {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  function handleSubmit(event) {
+    event.preventDefault();
     onLogin(email, password);
-  };
+  }
 
   return (
     <div className="login-form-container">
-
       <div className="login-heading">
-        <button type="button" className="back-link" onClick={onBack}>← Back to portal selection</button>
-        <span className="admin-icon">🔐</span>
+        <button type="button" className="back-link" onClick={onBack}>
+          ← Back to portal selection
+        </button>
 
-        <h2>Admin Login</h2>
-
-        <p>
-          Welcome back! Please login to your account.
-        </p>
+        <span className="login-monogram">ADMIN</span>
+        <h2>Admin sign in</h2>
+        <p>Use your administrator account to manage FarmDirect.</p>
       </div>
 
       <form onSubmit={handleSubmit}>
-
         <div className="form-group">
-          <label>Email Address</label>
-
+          <label htmlFor="admin-email">Email address</label>
           <input
+            id="admin-email"
             type="email"
-            placeholder="Enter your email"
+            autoComplete="username"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(event) => setEmail(event.target.value)}
             required
           />
         </div>
 
         <div className="form-group">
-          <label>Password</label>
+          <label htmlFor="admin-password">Password</label>
 
           <div className="password-wrapper">
             <input
+              id="admin-password"
               type={showPassword ? "text" : "password"}
-              placeholder="Enter your password"
+              autoComplete="current-password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(event) => setPassword(event.target.value)}
               required
             />
 
@@ -61,24 +59,17 @@ function LoginForm({ onLogin, error, onBack }) {
         </div>
 
         {error && (
-          <p className="error-message">{error}</p>
+          <p className="error-message" role="alert">
+            {error}
+          </p>
         )}
 
-        <button type="submit" className="login-button">
-          Login to Dashboard
+        <button className="login-button" type="submit">
+          Sign in to admin dashboard
         </button>
-
       </form>
-      <div className="demo-credentials">
-  <strong>Demo admin account</strong>
-  <span>admin@farmdirect.com</span>
-  <span>admin123</span>
-</div>
 
-      <p className="login-footer">
-        Authorized Admin Access Only
-      </p>
-
+      <p className="login-footer">Authorized administrator access only.</p>
     </div>
   );
 }

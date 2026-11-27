@@ -1,42 +1,35 @@
 function LoginBranding() {
   return (
     <div className="login-branding">
-
       <div className="brand-logo">
-        <span className="logo-icon">🌱</span>
+        <span className="brand-mark">FD</span>
         <h2>FarmDirect</h2>
       </div>
 
       <div className="branding-content">
-
-        <span className="small-tag">
-          AGRICULTURAL MARKETPLACE
-        </span>
+        <span className="small-tag">DIRECT FROM LOCAL FARMS</span>
 
         <h1>
-          Connecting Farmers,
+          A better way to
           <br />
-          Empowering <span>Future.</span>
+          buy <span>fresh.</span>
         </h1>
 
         <p>
-          A smart digital marketplace connecting
-          farmers directly with customers for a
-          better agricultural trading experience.
+          Discover seasonal produce, meet the farms behind it, and order
+          fresh food for delivery.
         </p>
 
         <div className="branding-features">
-          <p>✓ Farmer Management</p>
-          <p>✓ Product Management</p>
-          <p>✓ Order Monitoring</p>
+          <p>Verified local growers</p>
+          <p>Fresh seasonal produce</p>
+          <p>Order updates from checkout to delivery</p>
         </div>
-
       </div>
 
       <p className="copyright">
         © 2026 FarmDirect. All rights reserved.
       </p>
-
     </div>
   );
 }
